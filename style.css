@@ -1,0 +1,66 @@
+:root {
+    --primary: #1a1a2e;
+    --accent: #ff6b35;
+    --bg: #12121a;
+    --text: #eee;
+    --hover: #252545;
+}
+
+body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); direction: rtl; }
+
+/* Landing Page */
+.landing-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle, #1a1a2e 0%, #0a0a12 100%);
+    display: flex; justify-content: center; align-items: center; z-index: 3000; text-align: center;
+}
+.landing-content h1 { font-size: 3rem; color: var(--accent); }
+.landing-features { margin: 25px 0; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+.landing-features span { background: #1f1f3a; padding: 10px 20px; border-radius: 50px; font-size: 0.8rem; }
+.start-btn { background: var(--accent); color: white; border: none; padding: 15px 50px; font-size: 1.2rem; border-radius: 50px; cursor: pointer; transition: 0.3s; }
+
+/* Header & Sidebar */
+header, .main { display: none; }
+header {
+    position: fixed; top: 0; width: 100%; height: 65px; background: var(--primary);
+    display: flex; justify-content: space-between; align-items: center; padding: 0 25px; z-index: 1000; box-sizing: border-box;
+}
+.menu-btn { background: var(--accent); border: none; color: white; padding: 8px 15px; border-radius: 5px; cursor: pointer; }
+
+.sidebar {
+    position: fixed; top: 0; right: -280px; width: 280px; height: 100%; background: var(--primary); transition: 0.4s; padding-top: 80px; z-index: 999;
+}
+.sidebar.show { right: 0; }
+.section-title { padding: 15px 20px; cursor: pointer; display: flex; justify-content: space-between; border-bottom: 1px solid var(--hover); }
+.lesson-list { display: none; flex-direction: column; background: #16162d; }
+.lesson-list div { padding: 12px 40px; cursor: pointer; border-bottom: 1px solid #1f1f3a; }
+
+/* Main Content & Tables */
+.main { padding: 90px 20px 40px; transition: 0.4s; }
+.main.shift { margin-right: 280px; }
+.content-box { background: #1f1f2e; padding: 25px; border-radius: 15px; margin-top: 15px; line-height: 1.8; }
+.content-box h3 { color: var(--accent); border-right: 4px solid var(--accent); padding-right: 10px; margin-top: 25px; }
+
+table { width: 100%; border-collapse: collapse; margin: 15px 0; background: #252545; border-radius: 10px; overflow: hidden; }
+table th, table td { padding: 12px; text-align: center; border-bottom: 1px solid #1f1f3a; }
+table th { background: var(--accent); color: white; }
+
+.code-like { background: #252545; padding: 10px; border-radius: 8px; font-family: monospace; margin: 10px 0; color: #00d4ff; text-align: left; direction: ltr; }
+.quiz-box { margin-top: 25px; padding-top: 20px; border-top: 1px dashed var(--accent); }
+.lesson button { background: #333; color: white; border: 1px solid var(--accent); padding: 10px 20px; margin: 5px; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+.lesson button:hover { background: var(--accent); }
+
+/* Certificate */
+.certificate-container { display: none; text-align: center; margin-top: 30px; }
+.cert-wrapper { position: relative; width: 100%; max-width: 800px; margin: 0 auto; aspect-ratio: 1.41 / 1; }
+.cert-img { width: 100%; }
+.student-name { position: absolute; top: 43%; left: 50%; transform: translate(-50%, -50%); color: #b08d57; font-size: 2.5rem; font-family: 'Amiri', serif; }
+.cert-date { position: absolute; bottom: 25%; left: 50%; transform: translateX(-50%); color: #1a1a2e; font-size: 0.8rem; }
+.cert-btn { background: linear-gradient(to right, gold, orange) !important; color: black !important; font-weight: bold; }
+.print-btn { background: var(--primary); color: white; padding: 12px 35px; border-radius: 50px; margin-top: 20px; cursor: pointer; }
+
+@media print {
+    body * { visibility: hidden; }
+    .certificate-container, .certificate-container * { visibility: visible; }
+    .certificate-container { position: absolute; left: 0; top: 0; width: 100%; }
+}

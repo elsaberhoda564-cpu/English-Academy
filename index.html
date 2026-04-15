@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية رونق للغات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="landingPage" class="landing-overlay">
+    <div class="landing-content">
+        <i class="fas fa-university" style="font-size: 5rem; color: #ff6b35;"></i>
+        <h1>أكاديمية رونق لتعلم الإنجليزية</h1>
+        <p>مرحباً بكِ في بوابتكِ لإتقان اللغة الإنجليزية. منهج متكامل يشمل القواعد، المفردات، واختبارات قياس المستوى مع شهادة إتمام موثقة.</p>
+        <div class="landing-features">
+            <span><i class="fas fa-check-circle"></i> دروس دسمة</span>
+            <span><i class="fas fa-medal"></i> اختبارات ترقية</span>
+            <span><i class="fas fa-file-signature"></i> شهادة موثقة</span>
+        </div>
+        <button class="start-btn" onclick="startApp()">ابدأ رحلة التعلم <i class="fas fa-rocket"></i></button>
+    </div>
+</div>
+
+<header id="mainHeader">
+    <h1><i class="fas fa-graduation-cap"></i> أكاديمية رونق</h1>
+    <button class="menu-btn" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i> قائمة المستويات
+    </button>
+</header>
+
+<div class="sidebar" id="sidebar">
+    <h2><i class="fas fa-map-signs"></i> خريطة الكورس</h2>
+    <div class="section">
+        <div class="section-title" onclick="toggleSection(this)">
+            <span>المرحلة الأولى (A)</span>
+            <span class="arrow"><i class="fas fa-chevron-left"></i></span>
+        </div>
+        <div class="lesson-list">
+            <div onclick="showLesson('lesson1')"><i class="fas fa-star"></i> المستوى A1</div>
+            <div onclick="showLesson('lesson2')"><i class="fas fa-star-half-alt"></i> المستوى A2</div>
+        </div>
+    </div>
+    <div class="section">
+        <div class="section-title" onclick="toggleSection(this)">
+            <span>المرحلة الثانية (B)</span>
+            <span class="arrow"><i class="fas fa-chevron-left"></i></span>
+        </div>
+        <div class="lesson-list">
+            <div onclick="showLesson('lesson3')"><i class="fas fa-award"></i> المستوى B1</div>
+        </div>
+    </div>
+</div>
+
+<div class="main" id="mainContent">
+    <div class="intro" id="intro">
+        <i class="fas fa-lightbulb" style="font-size: 4rem; color: var(--accent);"></i>
+        <h2>مرحباً بكِ في لوحة التحكم</h2>
+        <p>اختاري المستوى الأول من القائمة الجانبية لبدء التعلم.</p>
+    </div>
+
+    <div class="lesson" id="lesson1">
+        <h2><i class="fas fa-book-reader"></i> المستوى A1: المبتدئ الشامل</h2>
+        <div class="content-box">
+            <h3><i class="fas fa-spell-check"></i> أولاً: المفردات الهامة (Vocabulary)</h3>
+            <table>
+                <tr><th>الكلمة</th><th>الترجمة</th></tr>
+                <tr><td>Family</td><td>عائلة</td></tr>
+                <tr><td>Kitchen</td><td>مطبخ</td></tr>
+                <tr><td>Weather</td><td>طقس</td></tr>
+                <tr><td>Friend</td><td>صديق</td></tr>
+            </table>
+
+            <h3><i class="fas fa-pen-fancy"></i> ثانياً: القواعد - ضمائر الفاعل وفعل Be</h3>
+            <p>تستخدم الضمائر للتعبير عن الأشخاص، ويأتي معها فعل Be المناسب:</p>
+            <div class="code-like">
+                <b>I</b> am (أنا أكون) | <b>He/She/It</b> is (هو/هي/لغير العاقل يكون)<br>
+                <b>We/They/You</b> are (نحن/هم/أنت تكونوا)
+            </div>
+            
+            <div class="quiz-box">
+                <p><b>اختبار الترقية (1/2):</b> اختاري الضمير المناسب لـ "Are friends":</p>
+                <button onclick="checkAnswer('They', 'They')">They</button>
+                <button onclick="checkAnswer('He', 'They')">He</button>
+                <p><b>سؤال (2/2):</b> ما معنى كلمة "Weather"؟</p>
+                <button onclick="checkAnswer('الطقس', 'الطقس')">الطقس</button>
+                <button onclick="checkAnswer('الوقت', 'الطقس')">الوقت</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="lesson" id="lesson2">
+        <h2><i class="fas fa-comments"></i> المستوى A2: المواقف اليومية</h2>
+        <div class="content-box">
+            <h3><i class="fas fa-utensils"></i> أولاً: مفردات المطعم والتسوق</h3>
+            <ul>
+                <li><b>Receipt:</b> إيصال</li>
+                <li><b>Discount:</b> خصم</li>
+                <li><b>Menu:</b> قائمة الطعام</li>
+                <li><b>Order:</b> طلب</li>
+            </ul>
+
+            <h3><i class="fas fa-history"></i> ثانياً: القواعد - الماضي البسيط</h3>
+            <p>نستخدمه لوصف حدث بدأ وانتهى. الأفعال نوعان:</p>
+            <p>1. <b>منتظمة:</b> نضيف (ed) مثل Play -> Played.</p>
+            <p>2. <b>غير منتظمة:</b> يتغير شكلها مثل Buy -> Bought / Sleep -> Slept.</p>
+
+            <div class="quiz-box">
+                <p><b>اختبار الترقية:</b> كيف نقول "أنا اشتريت سيارة"؟</p>
+                <button onclick="checkAnswer('I bought a car', 'I bought a car')">I bought a car</button>
+                <button onclick="checkAnswer('I buyed a car', 'I bought a car')">I buyed a car</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="lesson" id="lesson3">
+        <h2><i class="fas fa-rocket"></i> المستوى B1: الاحتراف والمتوسط</h2>
+        <div class="content-box">
+            <h3><i class="fas fa-briefcase"></i> أولاً: مفردات العمل والبيئة</h3>
+            <table>
+                <tr><th>الكلمة</th><th>الترجمة</th></tr>
+                <tr><td>Environment</td><td>البيئة</td></tr>
+                <tr><td>Experience</td><td>خبرة</td></tr>
+                <tr><td>Sustainable</td><td>مستدام</td></tr>
+            </table>
+
+            <h3><i class="fas fa-clock"></i> ثانياً: القواعد - المضارع التام</h3>
+            <p>يستخدم للربط بين الماضي والحاضر (حدث له أثر):</p>
+            <div class="code-like"><b>Have/Has + Verb (V3)</b></div>
+            <p>مثال: I have lost my keys (لقد فقدت مفاتيحي - وما زلت أبحث عنها).</p>
+
+            <div class="quiz-box">
+                <p><b>الاختبار النهائي:</b> اختاري الإجابة الصحيحة: She has ____ her lunch.</p>
+                <button onclick="checkAnswer('eaten', 'eaten')">eaten</button>
+                <button onclick="checkAnswer('ate', 'eaten')">ate</button>
+                <button onclick="checkAnswer('eat', 'eaten')">eat</button>
+            </div>
+
+            <div style="margin-top: 30px; text-align: center;">
+                <p>ألف مبروك يا رونق! الآن استلمي شهادة النجاح.</p>
+                <button class="cert-btn" onclick="showCertificate()">
+                    <i class="fas fa-file-export"></i> استلام الشهادة الذهبية
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="certificateArea" class="certificate-container">
+        <div class="cert-wrapper">
+            <img src="./صور/أزرق وذهبي حديث شهادة.png" alt="الشهادة" class="cert-img">
+            <div class="cert-overlay">
+                <h1 class="student-name">رونق</h1>
+                <p class="cert-date">تاريخ الإتمام: <span id="currentDate"></span></p>
+            </div>
+        </div>
+        <button class="print-btn" onclick="window.print()"><i class="fas fa-print"></i> طباعة الشهادة</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
